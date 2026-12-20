@@ -1,6 +1,6 @@
-# Food-101 inference GUI
+# Food-101 inference TUI
 
-This Streamlit app discovers local PyTorch checkpoints, lets you choose a model and an image, and shows ranked Food-101 predictions. It supports both architectures trained in this repository:
+This keyboard-driven terminal interface discovers local PyTorch checkpoints, lets you choose a model and image path, and shows ranked Food-101 predictions. It supports both architectures trained in this repository:
 
 - ConvNeXt-Small checkpoints, including inference-only and resumable checkpoints.
 - The custom `FoodCNN` checkpoints from the CNN training notebooks.
@@ -25,15 +25,17 @@ inference_app/models/
 └── last_checkpoint.pt
 ```
 
-You can keep them elsewhere and either enter that directory in the sidebar or set `FOOD101_MODEL_DIR` before starting the app.
+You can keep them elsewhere and either enter that directory in the interface or set `FOOD101_MODEL_DIR` before starting the app.
 
 ## Run
 
 ```powershell
-python -m streamlit run inference_app\streamlit_app.py
+python -m inference_app.tui_app
 ```
 
-Open the local URL printed by Streamlit, select a checkpoint, choose a food image, and click **Run prediction**.
+Enter the checkpoint directory and the local path of a food image, choose the checkpoint and compute device, then select **Run prediction**. The interface also supports keyboard shortcuts: `P` runs prediction, `R` refreshes the checkpoint list, and `Q` exits.
+
+The TUI accepts JPG, JPEG, PNG, WebP, and BMP images supported by Pillow. All files stay on the local computer.
 
 ## Checkpoint handling
 
