@@ -99,6 +99,7 @@ class Food101TUI(App[None]):
         self.summaries: dict[str, CheckpointSummary] = {}
         self._loaded_model: LoadedModel | None = None
         self._loaded_key: tuple[Path, int, str] | None = None
+        self.last_results: str | None = None
 
     def compose(self) -> ComposeResult:
         yield Header()
@@ -305,11 +306,13 @@ class Food101TUI(App[None]):
         lines = []
         for rank, item in enumerate(predictions, start=1):
             bar_width = round(item.probability * 30)
-            bar = "█" * bar_width + "░" * (30 - bar_width)
+            bar = "#" * bar_width + "-" * (30 - bar_width)
             lines.append(
                 f"{rank:>2}. {item.label:<28} {item.probability:>7.2%}  {bar}"
             )
-        self.query_one("#results", Static).update("\n".join(lines))
+        self.last_results = "\n".join(lines)
+        self.query_one("#results", Static).update(self.last_results)
+        self.query_one("#results", Static).scroll_visible(animate=False)
         self.query_one("#predict", Button).disabled = False
         self._set_status(
             f"Classified {image_path.name} on {loaded.device.type.upper()} with "
@@ -319,7 +322,10 @@ class Food101TUI(App[None]):
 
 
 def main() -> None:
-    Food101TUI().run()
+    app = Food101TUI()
+    app.run()
+    if app.last_results:
+        print(app.last_results)
 
 
 if __name__ == "__main__":
