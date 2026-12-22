@@ -1,8 +1,8 @@
 """Run the ConvNeXt-Small Food-101 model on images.
 
 Usage (from the project root, with the venv activated):
-    python inference_app\\convnext_inference.py                 # all images in Images\\
-    python inference_app\\convnext_inference.py Images\\pizza1.jpg  # one image
+    python "3. Inference\convnext_inference.py"                 # all images in Images\\
+    python "3. Inference\convnext_inference.py" Images\\pizza1.jpg  # one image
 """
 
 import argparse
